@@ -15,6 +15,7 @@ export type HealthSheetRemoval = {
 
 type HealthSheetProps = {
   title: string;
+  description?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
@@ -26,6 +27,7 @@ type HealthSheetProps = {
 /** Casca comum dos formulários da ficha: Sheet, botão salvar e remoção com confirmação. */
 export function HealthSheet({
   title,
+  description,
   open,
   onOpenChange,
   onSubmit,
@@ -40,6 +42,7 @@ export function HealthSheet({
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent
           title={title}
+          description={description}
           className="inset-x-0 top-auto bottom-0 h-auto max-h-[85dvh] w-full rounded-t-xl border-t md:top-0 md:right-0 md:bottom-0 md:left-auto md:h-full md:max-h-none md:w-96 md:rounded-none md:border-l"
         >
           <form

@@ -80,6 +80,7 @@ export function EventSheet({ open, event, defaultDate, onOpenChange }: EventShee
   return (
     <HealthSheet
       title={event ? 'Editar evento' : 'Novo evento'}
+      description="Um compromisso num dia específico, como um jantar ou uma consulta. Aceita horário e observações, e não se repete."
       open={open}
       onOpenChange={onOpenChange}
       onSubmit={onFormSubmit(form.handleSubmit(onSubmit))}

@@ -15,9 +15,16 @@ export function SheetTrigger(props: ComponentProps<typeof Dialog.Trigger>) {
 
 type SheetContentProps = ComponentProps<typeof Dialog.Content> & {
   title: string;
+  description?: string;
 };
 
-export function SheetContent({ className, title, children, ...props }: SheetContentProps) {
+export function SheetContent({
+  className,
+  title,
+  description,
+  children,
+  ...props
+}: SheetContentProps) {
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/40" />
@@ -30,12 +37,14 @@ export function SheetContent({ className, title, children, ...props }: SheetCont
       >
         <div className="flex items-center justify-between gap-3">
           <Dialog.Title className="text-base font-semibold">{title}</Dialog.Title>
-          <Dialog.Description className="sr-only">{title}</Dialog.Description>
           <Dialog.Close className="inline-flex size-11 items-center justify-center rounded-md hover:bg-accent">
             <X className="size-5" />
             <span className="sr-only">Fechar</span>
           </Dialog.Close>
         </div>
+        <Dialog.Description className={description ? 'text-sm text-muted-foreground' : 'sr-only'}>
+          {description ?? title}
+        </Dialog.Description>
         {children}
       </Dialog.Content>
     </Dialog.Portal>
