@@ -81,6 +81,7 @@ export function ImportantDateSheet({
   return (
     <HealthSheet
       title={importantDate ? 'Editar data' : 'Nova data importante'}
+      description="Um marco para lembrar, como um aniversário. Vale o dia todo e pode se repetir todo ano."
       open={open}
       onOpenChange={onOpenChange}
       onSubmit={onFormSubmit(form.handleSubmit(onSubmit))}
